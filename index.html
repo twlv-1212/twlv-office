@@ -456,7 +456,9 @@ async function commitMe() {
   if (!name) { toast("이름을 적어 주세요"); return; }
   const initial = ($("#meInitial").value || "").trim().slice(0, 2) || name.slice(0, 1);
   const color = $("#swatches .sw.on")?.dataset.color || COLORS[0];
-  S.me = { name, initial, color, room: S.me?.room || "lobby", status: S.me?.status || "대기중" };
+  const same = S.agents.find((a) => a.name === name);   // 이미 등록된 이름이면 그 캐릭터를 이어 씁니다
+  const id = same?.id || S.me?.id || null;
+  S.me = { id, name, initial, color, room: same?.room || S.me?.room || "lobby", status: same?.status || S.me?.status || "대기중" };
   saveMe(S.me); paintMe();
   $("#meModal").classList.remove("on");
   await pushMe();
