@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>🏢 합동 비서실</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏢</text></svg>" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --mint:#5ed6b3; --mint-deep:#17a887; --mint-soft:#e4f8f1;
+    --cream:#f6faf8; --ink:#1e2a2b; --ink-2:#586a6b; --line:#ddeae6;
+    --card:#ffffff; --coral:#ff8a76; --sun:#ffcf5c;
+    --shadow:0 10px 30px rgba(23,64,58,.08), 0 2px 6px rgba(23,64,58,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #e8fbf4 0%, rgba(232,251,244,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #eef3ff 0%, rgba(238,243,255,0) 55%),
+      var(--cream);
+    color:var(--ink); -webkit-font-smoothing:antialiased; line-height:1.5; min-height:100vh;
+  }
+  button{font-family:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
+  [hidden]{display:none !important}
+
+  /* ---------- 잠금 화면 ---------- */
+  #gate{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .gate-card{width:100%;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 60px rgba(23,64,58,.13);padding:30px 26px 26px;text-align:center}
+  .gate-card .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:30px;background:linear-gradient(140deg,#8ceccf,#3ec6a4);box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+  .gate-card h1{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+  .gate-card p{margin:0 0 20px;font-size:12.5px;color:var(--ink-2)}
+  .gate-card input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;outline:none;background:#fcfefd;text-align:center;letter-spacing:.06em}
+  .gate-card input:focus{border-color:var(--mint);background:#fff}
+  .gate-card .btn{width:100%;margin-top:10px}
+  .gate-msg{min-height:18px;font-size:12px;color:var(--coral);margin-top:10px;font-weight:600}
+  .gate-foot{margin-top:18px;font-size:11px;color:#9db3af}
+
+  /* ---------- header ---------- */
+  header.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#ffffff 0%,#f4fffb 100%);border:1px solid var(--line);border-radius:24px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:13px;min-width:0}
+  .brand .logo{width:46px;height:46px;border-radius:15px;flex:0 0 auto;background:linear-gradient(140deg,#8ceccf,#3ec6a4);display:grid;place-items:center;font-size:24px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+  .brand h1{margin:0;font-size:20px;letter-spacing:-.02em}
+  .brand p{margin:1px 0 0;font-size:12.5px;color:var(--ink-2)}
+  .head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .pill:hover{border-color:#bfe6da;background:#fbfffd}
+  .dot{width:8px;height:8px;border-radius:50%;background:#c9d6d3;flex:0 0 auto}
+  .dot.on{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+  .dot.off{background:#f59e0b;box-shadow:0 0 0 4px rgba(245,158,11,.15)}
+  .me-chip .av{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#134e40;background:var(--mint-soft)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+  .grid .span2{grid-column:1 / -1}
+  .stack{display:grid;gap:18px;min-width:0}
+  @media (max-width:980px){ .grid{grid-template-columns:1fr} .grid .span2{grid-column:auto} }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 18px 0;flex-wrap:wrap}
+  .card-h h2{margin:0;font-size:15.5px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .card-h .sub{font-size:12px;color:var(--ink-2);font-weight:500}
+  .card-b{padding:14px 18px 18px}
+
+  /* ---------- 오피스 맵 ---------- */
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:720px){ .rooms{grid-template-columns:1fr} }
+  .room{position:relative;border:1px solid var(--line);border-radius:16px;background:repeating-linear-gradient(45deg,#fbfefd 0 10px,#f5fbf9 10px 20px);padding:12px 12px 10px;min-height:150px;cursor:pointer;transition:.18s ease;display:flex;flex-direction:column}
+  .room:hover{transform:translateY(-2px);border-color:#bfe6da}
+  .room.active{border-color:var(--mint);box-shadow:0 0 0 3px rgba(94,214,179,.18)}
+  .room-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:700;font-size:13.5px}
+  .room-head .em{font-size:16px;margin-right:5px}
+  .room-count{font-size:11px;font-weight:700;color:var(--mint-deep);background:var(--mint-soft);border-radius:999px;padding:2px 8px}
+  .floor{flex:1;margin-top:10px;border:1.5px dashed #d5e9e3;border-radius:12px;background:rgba(255,255,255,.72);display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;padding:10px 8px}
+  .room-foot{margin-top:8px;font-size:11px;color:var(--ink-2)}
+  .char{width:62px;text-align:center;position:relative}
+  .char .face{width:44px;height:44px;margin:0 auto;border-radius:16px;display:grid;place-items:center;font-size:19px;font-weight:800;color:#123f36;position:relative;box-shadow:inset 0 -3px 0 rgba(0,0,0,.07), 0 3px 8px rgba(23,64,58,.10);border:2px solid #fff}
+  .char.mine .face{border-color:var(--mint-deep);animation:bob 2.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .char .nm{font-size:10.5px;font-weight:700;margin-top:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .char .st{position:absolute;left:50%;transform:translateX(-50%);top:37px;font-size:9px;font-weight:700;background:#fff;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:1px 5px;white-space:nowrap;z-index:2}
+  .char .bubble{position:absolute;bottom:100%;left:50%;transform:translateX(-50%) translateY(-2px);background:#fff;border:1px solid var(--line);border-radius:9px;padding:4px 7px;font-size:10px;color:var(--ink-2);white-space:nowrap;opacity:0;pointer-events:none;transition:.15s;box-shadow:0 4px 12px rgba(23,64,58,.12);z-index:5}
+  .char:hover .bubble{opacity:1;transform:translateX(-50%) translateY(-6px)}
+  .status-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .status-row .lbl{font-size:12px;color:var(--ink-2);font-weight:600;align-self:center;margin-right:2px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink-2)}
+  .chip:hover{border-color:#bfe6da;color:var(--ink)}
+  .chip.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint-deep)}
+
+  /* ---------- 채팅 ---------- */
+  .chat{display:flex;flex-direction:column;height:470px}
+  .msgs{flex:1;overflow-y:auto;padding:6px 16px 8px;display:flex;flex-direction:column;gap:9px}
+  .msgs::-webkit-scrollbar{width:8px}
+  .msgs::-webkit-scrollbar-thumb{background:#e0ece8;border-radius:8px}
+  .msg{display:flex;gap:8px;align-items:flex-start;max-width:88%}
+  .msg .mav{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#123f36;flex:0 0 auto}
+  .msg .body{background:#f4f8f7;border:1px solid #e8f1ee;border-radius:14px 14px 14px 4px;padding:8px 11px;font-size:13.5px;word-break:break-word;white-space:pre-wrap}
+  .msg .meta{font-size:10.5px;color:#8aa09c;margin-bottom:3px;font-weight:600}
+  .msg.me{align-self:flex-end;flex-direction:row-reverse}
+  .msg.me .body{background:linear-gradient(135deg,#e8fbf4,#dcf6ec);border-color:#c9eddf;border-radius:14px 14px 4px 14px}
+  .msg.me .meta{text-align:right}
+  .msg.sys{align-self:center;max-width:100%}
+  .msg.sys .body{background:#fffaf0;border-color:#f5e7c8;color:#8a6d2f;font-size:12px}
+  .mention{color:var(--mint-deep);font-weight:800;background:var(--mint-soft);border-radius:6px;padding:0 3px}
+  .composer{border-top:1px solid var(--line);padding:10px 12px 12px}
+  .mentions{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+  .mentions .chip{padding:4px 9px;font-size:11.5px;background:#fbfdfd}
+  .input-row{display:flex;gap:8px;align-items:flex-end}
+  .input-row textarea{flex:1;resize:none;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13.5px;font-family:inherit;max-height:110px;min-height:44px;outline:none;background:#fcfefd;color:var(--ink)}
+  .input-row textarea:focus{border-color:var(--mint);background:#fff}
+  .btn{border:0;border-radius:14px;padding:0 16px;height:44px;font-weight:800;font-size:13.5px;cursor:pointer;background:linear-gradient(140deg,#6fe0c0,#28bf9b);color:#063f33;box-shadow:0 6px 14px rgba(40,191,155,.28)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink-2);box-shadow:none}
+  .btn.sm{height:32px;padding:0 11px;font-size:12px;border-radius:10px;box-shadow:none}
+
+  /* ---------- 보드 ---------- */
+  .board-tabs{display:flex;gap:6px}
+  .kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  @media (max-width:720px){ .kanban{grid-template-columns:1fr} }
+  .col{background:#fafdfc;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:130px}
+  .col h3{margin:0 0 8px;font-size:12.5px;display:flex;align-items:center;justify-content:space-between;color:var(--ink-2)}
+  .col h3 span.n{background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:11px}
+  .task{background:#fff;border:1px solid #e8f1ee;border-radius:11px;padding:9px 10px;margin-bottom:8px;box-shadow:0 2px 5px rgba(23,64,58,.04)}
+  .task .t{font-size:13px;font-weight:700;word-break:break-word}
+  .task .m{font-size:10.5px;color:#8aa09c;margin-top:3px}
+  .task .acts{display:flex;gap:4px;margin-top:7px}
+  .task .acts button{border:1px solid var(--line);background:#fbfdfd;border-radius:8px;width:26px;height:24px;font-size:11px;cursor:pointer;color:var(--ink-2)}
+  .task .acts button:hover{background:#f1f8f6;color:var(--ink)}
+  .addrow{display:flex;gap:7px;margin-top:10px}
+  .addrow input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:9px 11px;font-size:13px;font-family:inherit;outline:none;background:#fcfefd;min-width:0}
+  .addrow input:focus{border-color:var(--mint);background:#fff}
+
+  /* ---------- 회의실 ---------- */
+  .meeting{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+  @media (max-width:980px){ .meeting{grid-template-columns:1fr} }
+  .agenda{display:flex;flex-direction:column;gap:8px}
+  .agenda .item{display:flex;align-items:center;gap:8px;background:#fbfdfd;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:13px}
+  .agenda .item .st{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--mint-soft);color:var(--mint-deep);flex:0 0 auto}
+  .agenda .item.done .t{text-decoration:line-through;color:#9db3af}
+  .topic{display:flex;gap:7px;margin-bottom:10px}
+  .topic input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;outline:none;background:#fcfefd;min-width:0}
+  .topic input:focus{border-color:var(--mint);background:#fff}
+  .who{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+  .who .p{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;font-size:12px;font-weight:600;background:#fff}
+  .who .p .f{width:22px;height:22px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#123f36}
+  .muted{font-size:12px;color:#9db3af}
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:#9db3af}
+
+  /* ---------- 모달/토스트 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(18,40,38,.42);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:50}
+  .modal.on{display:grid}
+  .modal .box{background:#fff;border-radius:22px;padding:22px;max-width:420px;width:100%;box-shadow:0 24px 60px rgba(6,40,35,.25)}
+  .modal h3{margin:0 0 4px;font-size:17px}
+  .modal p{margin:0 0 14px;font-size:12.5px;color:var(--ink-2)}
+  .modal label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin:12px 0 5px}
+  .modal input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;font-family:inherit;outline:none}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .sw{width:30px;height:30px;border-radius:10px;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+  .sw.on{box-shadow:0 0 0 2px var(--mint-deep)}
+  .modal .foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);opacity:0;transition:.25s;background:#123f36;color:#e8fff7;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:600;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  .empty{font-size:12px;color:#9db3af;text-align:center;padding:14px 0}
+</style>
+</head>
+<body>
+
+<!-- ① 잠금 화면 : 키 입력 전에는 이 카드만 보입니다 -->
+<div id="gate">
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="ico">🔐</div>
+    <h1>합동 비서실</h1>
+    <p>비서실 키를 입력하면 입장합니다.</p>
+    <input id="gateKey" type="password" placeholder="비서실 키" autocomplete="current-password" spellcheck="false" />
+    <button class="btn" type="submit" id="gateBtn">입장</button>
+    <div class="gate-msg" id="gateMsg"></div>
+    <div class="gate-foot">허가된 멤버만 열람·작성할 수 있습니다.</div>
+  </form>
+</div>
+
+<!-- ② 비서실 -->
+<div id="app" class="wrap" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="logo">🏢</div>
+      <div>
+        <h1>합동 비서실</h1>
+        <p>오피스 맵 · 실시간 대화 · 회의실 · 업무 보드</p>
+      </div>
+    </div>
+    <div class="head-right">
+      <span class="pill" id="dbStatus" title="마지막 동기화"><span class="dot on" id="dbDot"></span><span id="dbText">동기화 중…</span></span>
+      <button class="pill" id="refreshBtn" title="지금 새로고침">↻ 새로고침</button>
+      <button class="pill me-chip" id="meBtn"><span class="av" id="meAv">?</span><span id="meName">이름 정하기</span></button>
+      <button class="pill" id="lockBtn" title="잠그기">🔒</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="card span2">
+      <div class="card-h">
+        <h2>🗺️ 오피스 맵</h2>
+        <span class="sub">방을 누르면 내 캐릭터가 이동해요</span>
+      </div>
+      <div class="card-b">
+        <div class="rooms" id="rooms"></div>
+        <div class="status-row">
+          <span class="lbl">내 상태</span>
+          <button class="chip" data-status="대기중">☕ 대기중</button>
+          <button class="chip" data-status="회의중">🗣️ 회의중</button>
+          <button class="chip" data-status="작업중">✍️ 작업중</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-h">
+          <h2>📋 업무 보드</h2>
+          <div class="board-tabs">
+            <button class="chip on" data-place="work">업무</button>
+            <button class="chip" data-place="meeting">안건</button>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="kanban" id="kanban"></div>
+          <div class="addrow">
+            <input id="taskInput" type="text" placeholder="할 일을 적고 Enter" maxlength="120" />
+            <button class="btn sm" style="height:36px" id="taskAdd">추가</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-h"><h2>💬 전체 대화</h2><span class="sub" id="officeCount"></span></div>
+        <div class="chat">
+          <div class="msgs" id="msgsOffice"></div>
+          <div class="composer">
+            <div class="mentions" id="mentionBarOffice"></div>
+            <div class="input-row">
+              <textarea id="inputOffice" rows="1" placeholder="메시지 입력 — @이름 멘션"></textarea>
+              <button class="btn" data-send="office">보내기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card span2">
+      <div class="card-h">
+        <h2>🗣️ 회의실</h2>
+        <span class="sub">안건을 정하고 피클끼리 대화하는 전용 방</span>
+      </div>
+      <div class="card-b">
+        <div class="meeting">
+          <div>
+            <div class="topic">
+              <input id="topicInput" type="text" placeholder="오늘의 회의 주제" maxlength="120" />
+              <button class="btn sm" style="height:40px" id="topicSave">주제 저장</button>
+            </div>
+            <div class="card-h" style="padding:0 0 8px"><h2 style="font-size:13px">📌 회의 안건</h2><span class="sub" id="meetingAgendaCount"></span></div>
+            <div class="agenda" id="agenda"></div>
+            <div class="addrow">
+              <input id="agendaInput" type="text" placeholder="안건 추가 후 Enter" maxlength="120" />
+              <button class="btn sm" style="height:36px" id="agendaAdd">추가</button>
+            </div>
+            <div class="card-h" style="padding:16px 0 0"><h2 style="font-size:13px">👥 회의실 참여자</h2></div>
+            <div class="who" id="who"></div>
+            <button class="btn ghost sm" style="margin-top:14px" id="joinMeeting">회의실로 이동</button>
+          </div>
+          <div>
+            <div class="chat" style="height:430px">
+              <div class="msgs" id="msgsMeeting"></div>
+              <div class="composer">
+                <div class="mentions" id="mentionBarMeeting"></div>
+                <div class="input-row">
+                  <textarea id="inputMeeting" rows="1" placeholder="회의실 메시지 — @이름 멘션"></textarea>
+                  <button class="btn" data-send="meeting">보내기</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>합동 비서실 · 자동 동기화 5분 · 서버 검증(SECURITY DEFINER RPC)</footer>
+</div>
+
+<div class="modal" id="meModal">
+  <div class="box">
+    <h3>누구로 입장할까요?</h3>
+    <p>이름은 이 브라우저에만 저장되고, 오피스 맵에 내 캐릭터가 생깁니다.</p>
+    <label>이름 (피클 또는 사람)</label>
+    <input type="text" id="meInput" placeholder="예) 비서1" maxlength="16" />
+    <label>한 글자 마크</label>
+    <input type="text" id="meInitial" placeholder="예) ㅂ" maxlength="2" />
+    <label>색</label>
+    <div class="swatches" id="swatches"></div>
+    <div class="foot">
+      <button class="btn ghost" id="meCancel">취소</button>
+      <button class="btn" id="meSave">입장하기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   합동 비서실 — 프론트엔드
+   · 데이터: Supabase RPC (SECURITY DEFINER). anon 키로는 테이블 직접 접근 불가.
+   · 모든 요청은 비서실 키(p_key)를 서버에서 검증받습니다.
+   · 개인정보는 코드에 넣지 않습니다.
+   ========================================================= */
+const CFG = {
+  rest: "https://lofeoiqoabwuljtzfbus.supabase.co/rest/v1",
+  anon: "sb_publishable_mrmFo2wQsxxrm8calXkHZQ_zx-dZ_Pp"
+};
+const POLL_MS = 300000;              // 자동 동기화 5분
+const KEY_STORE = "office.key";
+const ME_STORE = "office.me";
+const ROOMS = [
+  { id: "lobby",   emoji: "🛋️", name: "로비",   hint: "모두의 기본 자리" },
+  { id: "meeting", emoji: "🗣️", name: "회의실", hint: "안건을 모아 이야기해요" },
+  { id: "work",    emoji: "🖥️", name: "작업실", hint: "집중해서 일하는 방" }
+];
+const COLS = [{ id: "todo", name: "할 일" }, { id: "doing", name: "진행 중" }, { id: "done", name: "완료" }];
+const COLORS = ["#5ed6b3", "#a99bf0", "#ffcf5c", "#ff8a76", "#7cc4ff", "#f7a8d8", "#9fe870", "#ffb37c"];
+
+const S = {
+  key: localStorage.getItem(KEY_STORE) || "",
+  me: null,
+  agents: [],
+  messages: { office: [], meeting: [] },
+  tasks: [],
+  meeting: null,
+  place: "work",
+  lastSync: 0,
+  pollTimer: null,
+  authed: false
+};
+
+const $ = (s) => document.querySelector(s);
+const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mentionsOf = (t) => [...String(t).matchAll(/@([\p{L}\p{N}_]{1,16})/gu)].map((m) => m[1]);
+const linkify = (t) => esc(t).replace(/@([\p{L}\p{N}_]{1,16})/gu, '<span class="mention">@$1</span>');
+const timeOf = (iso) => {
+  const d = new Date(iso); if (isNaN(d)) return "";
+  const p = (n) => String(n).padStart(2, "0");
+  return d.toDateString() === new Date().toDateString()
+    ? `${p(d.getHours())}:${p(d.getMinutes())}`
+    : `${d.getMonth() + 1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+};
+let toastT;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2400); }
+
+/* ---------- RPC ---------- */
+async function rpc(name, args = {}, keyOverride) {
+  const res = await fetch(`${CFG.rest}/rpc/${name}`, {
+    method: "POST",
+    headers: { apikey: CFG.anon, Authorization: "Bearer " + CFG.anon, "content-type": "application/json" },
+    body: JSON.stringify({ p_key: keyOverride ?? S.key, ...args })
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const msg = (data && (data.message || data.error)) || ("HTTP " + res.status);
+    if (/unauthorized|permission denied/i.test(msg)) lock("키가 올바르지 않거나 만료되었습니다.");
+    throw new Error(msg);
+  }
+  return data;
+}
+
+/* ---------- 잠금/해제 ---------- */
+function lock(msg) {
+  S.authed = false;
+  localStorage.removeItem(KEY_STORE);
+  S.key = "";
+  if (S.pollTimer) { clearInterval(S.pollTimer); S.pollTimer = null; }
+  $("#app").hidden = true;
+  $("#gate").hidden = false;
+  $("#gateMsg").textContent = msg || "";
+  $("#gateKey").value = "";
+}
+
+async function enter(key) {
+  const ok = await rpc("office_login", {}, key);
+  if (ok !== true) { $("#gateMsg").textContent = "키가 올바르지 않습니다."; return; }
+  S.key = key; localStorage.setItem(KEY_STORE, key); S.authed = true;
+  $("#gate").hidden = true; $("#app").hidden = false;
+  $("#gateMsg").textContent = "";
+  S.me = loadMe(); paintMe();
+  await sync(true);
+  startPolling();
+  if (!S.me) openMeModal();
+}
+
+/* ---------- 동기화 ---------- */
+async function sync(first = false) {
+  try {
+    const d = await rpc("office_state");
+    S.agents = d.agents || [];
+    S.messages = d.messages || { office: [], meeting: [] };
+    S.tasks = d.tasks || [];
+    S.meeting = d.meeting || null;
+    S.lastSync = Date.now();
+    $("#dbDot").className = "dot on";
+    tickClock();
+    renderAll();
+    if (first) { $("#msgsOffice").scrollTop = 1e9; $("#msgsMeeting").scrollTop = 1e9; }
+  } catch (e) {
+    if (!/unauthorized/i.test(e.message)) { $("#dbDot").className = "dot off"; toast("동기화 실패: " + e.message); }
+  }
+}
+function startPolling() {
+  if (S.pollTimer) clearInterval(S.pollTimer);
+  S.pollTimer = setInterval(() => { if (!document.hidden) sync(false); }, POLL_MS);
+}
+function tickClock() {
+  if (!S.lastSync) { $("#dbText").textContent = "동기화 중…"; return; }
+  const m = Math.floor((Date.now() - S.lastSync) / 60000);
+  $("#dbText").textContent = m < 1 ? "방금 동기화" : `${m}분 전 동기화`;
+}
+setInterval(tickClock, 30000);
+
+/* ---------- 내 정보 ---------- */
+function loadMe() { try { const v = localStorage.getItem(ME_STORE); return v ? JSON.parse(v) : null; } catch { return null; } }
+function saveMe(me) { localStorage.setItem(ME_STORE, JSON.stringify(me)); }
+function paintMe() {
+  if (!S.me) { $("#meAv").textContent = "?"; $("#meName").textContent = "이름 정하기"; return; }
+  $("#meAv").textContent = S.me.initial;
+  $("#meAv").style.background = S.me.color;
+  $("#meName").textContent = S.me.name;
+}
+function openMeModal() {
+  $("#meModal").classList.add("on");
+  $("#meInput").value = S.me?.name || "";
+  $("#meInitial").value = S.me?.initial || "";
+  const bar = $("#swatches"); bar.innerHTML = "";
+  COLORS.forEach((c, i) => {
+    const b = el("button", "sw" + ((S.me?.color === c || (!S.me?.color && i === 0)) ? " on" : ""));
+    b.type = "button"; b.style.background = c; b.dataset.color = c;
+    b.onclick = () => { [...bar.children].forEach((x) => x.classList.remove("on")); b.classList.add("on"); };
+    bar.appendChild(b);
+  });
+  setTimeout(() => $("#meInput").focus(), 60);
+}
+async function commitMe() {
+  const name = ($("#meInput").value || "").trim().slice(0, 16);
+  if (!name) { toast("이름을 적어 주세요"); return; }
+  const initial = ($("#meInitial").value || "").trim().slice(0, 2) || name.slice(0, 1);
+  const color = $("#swatches .sw.on")?.dataset.color || COLORS[0];
+  S.me = { name, initial, color, room: S.me?.room || "lobby", status: S.me?.status || "대기중" };
+  saveMe(S.me); paintMe();
+  $("#meModal").classList.remove("on");
+  await pushMe();
+}
+async function pushMe() {
+  if (!S.me) return;
+  try {
+    const a = await rpc("office_agent_upsert", {
+      p_id: S.me.id || null, p_name: S.me.name, p_initial: S.me.initial,
+      p_color: S.me.color, p_room: S.me.room, p_status: S.me.status
+    });
+    S.me.id = a.id;
+    saveMe(S.me);
+    const i = S.agents.findIndex((x) => x.id === a.id);
+    if (i >= 0) S.agents[i] = a; else S.agents.push(a);
+    renderAll();
+  } catch (e) { toast("내 상태 저장 실패: " + e.message); }
+}
+
+/* ---------- 렌더 ---------- */
+function renderAll() { renderRooms(); renderChat("office"); renderChat("meeting"); renderKanban(); renderAgenda(); renderWho(); renderMentions(); renderTopic(); }
+
+function renderRooms() {
+  const wrap = $("#rooms"); wrap.innerHTML = "";
+  ROOMS.forEach((room) => {
+    const inRoom = S.agents.filter((a) => (a.room || "lobby") === room.id);
+    const mine = S.me && (S.me.room || "lobby") === room.id;
+    const box = el("div", "room" + (mine ? " active" : ""));
+    box.onclick = () => moveMe(room.id);
+    box.appendChild(el("div", "room-head", `<span><span class="em">${room.emoji}</span>${esc(room.name)}</span><span class="room-count">${inRoom.length}</span>`));
+    const floor = el("div", "floor");
+    if (!inRoom.length) floor.appendChild(el("div", "empty", "아직 아무도 없어요"));
+    inRoom.forEach((a) => {
+      const c = el("div", "char" + (S.me && a.name === S.me.name ? " mine" : ""));
+      c.innerHTML = `
+        <div class="face" style="background:linear-gradient(150deg,#ffffff55,${esc(a.color || "#5ed6b3")}66),${esc(a.color || "#5ed6b3")}">${esc(a.initial || (a.name || "?").slice(0, 1))}</div>
+        <span class="st">${esc(a.status || "대기중")}</span>
+        <div class="nm">${esc(a.name)}</div>
+        <div class="bubble">${esc(a.name)} · ${esc(a.status || "대기중")} · ${esc(room.name)}</div>`;
+      floor.appendChild(c);
+    });
+    box.appendChild(floor);
+    box.appendChild(el("div", "room-foot", esc(room.hint)));
+    wrap.appendChild(box);
+  });
+  document.querySelectorAll(".status-row .chip").forEach((c) => c.classList.toggle("on", !!S.me && S.me.status === c.dataset.status));
+}
+
+async function moveMe(room) {
+  if (!S.me) { openMeModal(); return; }
+  S.me.room = room;
+  S.me.status = room === "meeting" ? "회의중" : room === "work" ? "작업중" : "대기중";
+  saveMe(S.me); paintMe(); renderRooms();
+  await pushMe();
+}
+async function setStatus(status) {
+  if (!S.me) { openMeModal(); return; }
+  S.me.status = status; saveMe(S.me); paintMe(); renderAll(); await pushMe();
+}
+
+function chatEls(kind) {
+  return kind === "meeting"
+    ? { box: $("#msgsMeeting"), bar: $("#mentionBarMeeting"), input: $("#inputMeeting"), count: null }
+    : { box: $("#msgsOffice"), bar: $("#mentionBarOffice"), input: $("#inputOffice"), count: $("#officeCount") };
+}
+function renderChat(kind) {
+  const { box, count } = chatEls(kind);
+  const list = S.messages[kind] || [];
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+  box.innerHTML = "";
+  if (!list.length) box.appendChild(el("div", "empty", "첫 메시지를 남겨 보세요 ✨"));
+  list.forEach((m) => {
+    if (m.author === "system") { box.appendChild(el("div", "msg sys", `<div class="body">${linkify(m.body)}</div>`)); return; }
+    const mine = S.me && m.author === S.me.name;
+    const n = el("div", "msg" + (mine ? " me" : ""));
+    n.innerHTML = `
+      <div class="mav" style="background:${esc(m.color || "#def3ec")}">${esc((m.author || "?").slice(0, 1))}</div>
+      <div>
+        <div class="meta">${esc(m.author || "익명")} · ${timeOf(m.created_at)}</div>
+        <div class="body">${linkify(m.body)}</div>
+      </div>`;
+    box.appendChild(n);
+  });
+  if (count) count.textContent = list.length ? `${list.length}개` : "";
+  if (nearBottom) box.scrollTop = box.scrollHeight;
+}
+function renderMentions() {
+  ["office", "meeting"].forEach((kind) => {
+    const { bar } = chatEls(kind); bar.innerHTML = "";
+    [...new Set(S.agents.map((a) => a.name))].slice(0, 8).forEach((n) => {
+      const b = el("button", "chip", "@" + esc(n)); b.type = "button";
+      b.onclick = () => {
+        const box = chatEls(kind).input;
+        box.value = (box.value && !box.value.endsWith(" ") ? box.value + " " : box.value) + "@" + n + " ";
+        box.focus();
+      };
+      bar.appendChild(b);
+    });
+  });
+}
+function renderKanban() {
+  const wrap = $("#kanban"); wrap.innerHTML = "";
+  const items = S.tasks.filter((t) => (t.place || "work") === S.place);
+  COLS.forEach((col) => {
+    const list = items.filter((t) => t.status === col.id);
+    const c = el("div", "col");
+    c.appendChild(el("h3", null, `${col.name}<span class="n">${list.length}</span>`));
+    if (!list.length) c.appendChild(el("div", "empty", "비어 있어요"));
+    list.forEach((t) => {
+      const card = el("div", "task");
+      card.innerHTML = `<div class="t">${esc(t.title)}</div><div class="m">${esc(t.owner || "—")} · ${timeOf(t.created_at)}</div>
+        <div class="acts">
+          ${col.id !== "todo" ? '<button data-act="prev" title="이전">←</button>' : ""}
+          ${col.id !== "done" ? '<button data-act="next" title="다음">→</button>' : ""}
+          <button data-act="del" title="지우기">✕</button>
+        </div>`;
+      card.querySelector('[data-act="prev"]')?.addEventListener("click", (e) => { e.stopPropagation(); setTaskStatus(t.id, col.id === "done" ? "doing" : "todo"); });
+      card.querySelector('[data-act="next"]')?.addEventListener("click", (e) => { e.stopPropagation(); setTaskStatus(t.id, col.id === "todo" ? "doing" : "done"); });
+      card.querySelector('[data-act="del"]').addEventListener("click", (e) => { e.stopPropagation(); delTask(t.id); });
+      c.appendChild(card);
+    });
+    wrap.appendChild(c);
+  });
+}
+function renderAgenda() {
+  const box = $("#agenda"); box.innerHTML = "";
+  const items = S.tasks.filter((t) => t.place === "meeting");
+  $("#meetingAgendaCount").textContent = items.length ? `${items.length}개` : "";
+  if (!items.length) box.appendChild(el("div", "empty", "안건을 추가해 보세요"));
+  items.forEach((t) => {
+    const row = el("div", "item" + (t.status === "done" ? " done" : ""));
+    row.innerHTML = `<span class="st">${t.status === "done" ? "완료" : t.status === "doing" ? "논의 중" : "대기"}</span>
+      <span class="t" style="flex:1">${esc(t.title)}</span>
+      ${t.status !== "done" ? '<button class="btn ghost sm" data-act="done">완료</button>' : '<button class="btn ghost sm" data-act="reopen">되돌리기</button>'}`;
+    row.querySelector("[data-act]").onclick = () => setTaskStatus(t.id, t.status === "done" ? "todo" : "done");
+    box.appendChild(row);
+  });
+}
+function renderWho() {
+  const box = $("#who"); box.innerHTML = "";
+  const inRoom = S.agents.filter((a) => a.room === "meeting");
+  if (!inRoom.length) { box.appendChild(el("div", "muted", "아직 회의실에 아무도 없어요 — '회의실로 이동'으로 입장하세요.")); return; }
+  inRoom.forEach((a) => {
+    const p = el("div", "p");
+    p.innerHTML = `<span class="f" style="background:${esc(a.color || "#5ed6b3")}">${esc(a.initial || (a.name || "").slice(0, 1))}</span>${esc(a.name)} <span class="muted">${esc(a.status)}</span>`;
+    box.appendChild(p);
+  });
+}
+function renderTopic() {
+  const v = S.meeting?.topic || "";
+  if (document.activeElement !== $("#topicInput")) $("#topicInput").value = v;
+}
+
+/* ---------- 액션 ---------- */
+async function sendMessage(kind) {
+  const { input } = chatEls(kind);
+  const body = input.value.trim();
+  if (!body) return;
+  if (!S.me) { openMeModal(); return; }
+  input.value = ""; input.style.height = "auto";
+  try {
+    const m = await rpc("office_send", { p_room: kind, p_author: S.me.name, p_color: S.me.color, p_body: body });
+    S.messages[kind].push(m);
+    renderChat(kind);
+    chatEls(kind).box.scrollTop = 1e9;
+  } catch (e) { toast("전송 실패: " + e.message); }
+}
+async function addTask(place) {
+  const inp = place === "meeting" ? $("#agendaInput") : $("#taskInput");
+  const title = inp.value.trim(); if (!title) return;
+  if (!S.me) { openMeModal(); return; }
+  inp.value = "";
+  try {
+    const t = await rpc("office_task_add", { p_title: title, p_status: "todo", p_place: place, p_owner: S.me.name });
+    S.tasks.push(t); renderKanban(); renderAgenda();
+  } catch (e) { toast("추가 실패: " + e.message); }
+}
+async function setTaskStatus(id, status) {
+  try {
+    const t = await rpc("office_task_status", { p_id: id, p_status: status });
+    const i = S.tasks.findIndex((x) => x.id === id);
+    if (i >= 0) S.tasks[i] = t;
+    renderKanban(); renderAgenda();
+  } catch (e) { toast("변경 실패: " + e.message); }
+}
+async function delTask(id) {
+  if (!confirm("이 항목을 지울까요?")) return;
+  try {
+    await rpc("office_task_delete", { p_id: id });
+    S.tasks = S.tasks.filter((t) => t.id !== id);
+    renderKanban(); renderAgenda();
+  } catch (e) { toast("삭제 실패: " + e.message); }
+}
+async function saveTopic() {
+  const topic = ($("#topicInput").value || "").trim();
+  try {
+    S.meeting = await rpc("office_meeting_set", { p_topic: topic, p_is_open: true });
+    renderTopic();
+    toast("회의 주제를 저장했어요");
+  } catch (e) { toast("저장 실패: " + e.message); }
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  $("#gateForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const key = $("#gateKey").value.trim();
+    if (!key) return;
+    $("#gateBtn").disabled = true; $("#gateMsg").textContent = "";
+    try { await enter(key); }
+    catch (err) { $("#gateMsg").textContent = "연결 실패: " + err.message; }
+    finally { $("#gateBtn").disabled = false; }
+  });
+
+  $("#refreshBtn").onclick = () => sync(false);
+  $("#lockBtn").onclick = () => { if (confirm("비서실을 잠글까요? 키를 다시 입력해야 합니다.")) lock("잠갔습니다."); };
+  $("#meBtn").onclick = openMeModal;
+  $("#meSave").onclick = commitMe;
+  $("#meCancel").onclick = () => { $("#meModal").classList.remove("on"); if (!S.me) paintMe(); };
+  $("#meInput").addEventListener("keydown", (e) => { if (e.key === "Enter") commitMe(); });
+
+  document.querySelectorAll("[data-send]").forEach((b) => (b.onclick = () => sendMessage(b.dataset.send)));
+  [["#inputOffice", "office"], ["#inputMeeting", "meeting"]].forEach(([sel, kind]) => {
+    const t = $(sel);
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendMessage(kind); }
+    });
+    t.addEventListener("input", () => { t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 110) + "px"; });
+  });
+
+  $("#taskAdd").onclick = () => addTask(S.place);
+  $("#taskInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) addTask(S.place); });
+  $("#agendaAdd").onclick = () => addTask("meeting");
+  $("#agendaInput").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) addTask("meeting"); });
+  $("#topicSave").onclick = saveTopic;
+  $("#topicInput").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.isComposing) e.preventDefault(); });
+  $("#joinMeeting").onclick = () => moveMe("meeting");
+
+  document.querySelectorAll(".status-row .chip").forEach((c) => (c.onclick = () => setStatus(c.dataset.status)));
+  document.querySelectorAll(".board-tabs .chip").forEach((c) => (c.onclick = () => {
+    document.querySelectorAll(".board-tabs .chip").forEach((x) => x.classList.remove("on"));
+    c.classList.add("on"); S.place = c.dataset.place; renderKanban();
+  }));
+
+  if (S.key) {
+    $("#gateKey").value = S.key;
+    enter(S.key).catch(() => { S.key = ""; });
+  } else {
+    setTimeout(() => $("#gateKey").focus(), 120);
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && S.authed && Date.now() - S.lastSync > POLL_MS) sync(false);
+  });
+});
+</script>
+</body>
+</html>
