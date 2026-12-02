@@ -465,6 +465,10 @@ async function commitMe() {
 }
 async function pushMe() {
   if (!S.me) return;
+  // 저장된 id가 사라졌고 같은 이름의 캐릭터가 있으면 그 캐릭터로 이어갑니다
+  const byId = S.agents.find((a) => a.id === S.me.id);
+  const byName = S.agents.find((a) => a.name === S.me.name);
+  if (!byId && byName && S.me.id !== byName.id) { S.me.id = byName.id; saveMe(S.me); }
   try {
     const a = await rpc("office_agent_upsert", {
       p_id: S.me.id || null, p_name: S.me.name, p_initial: S.me.initial,
